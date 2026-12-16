@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Event Assistant</title>
-    <!-- Google Material Symbols Outlined -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
     <style>
         * {
@@ -13,38 +12,85 @@
             padding: 0;
         }
 
+        :root {
+            --bg-page: #f3f3f3;
+            --bg-card: #ffffff;
+            --bg-body: #fcfcfc;
+            --bg-banner: #fafafa;
+            --bg-ai-bubble: #f0f2f5;
+            --bg-input: #f4f5f7;
+            --text-main: #2b2b2b;
+            --text-heading: #1a1a1a;
+            --text-muted: #888888;
+            --text-ai: #1c1e21;
+            --border-subtle: #eaeaea;
+            --border-hairline: #f0f0f0;
+            --accent-blue: #007aff;
+            --accent-blue-hover: #0066d6;
+            --badge-bg: #eef7ff;
+            --icon-badge-bg: #10b981;
+            --chip-bg: #ffffff;
+            --chip-border: #e0e0e0;
+            --chip-text: #444444;
+            --chip-hover-bg: #f0f7ff;
+        }
+
+        body.dark-theme {
+            --bg-page: #050505;
+            --bg-card: #121214;
+            --bg-body: #0b0b0d;
+            --bg-banner: #17171a;
+            --bg-ai-bubble: #202026;
+            --bg-input: #1c1c21;
+            --text-main: #f0f0f0;
+            --text-heading: #ffffff;
+            --text-muted: #9e9ea8;
+            --text-ai: #ececf1;
+            --border-subtle: #26262c;
+            --border-hairline: #222227;
+            --accent-blue: #6ea8fe;
+            --accent-blue-hover: #8bb9fe;
+            --badge-bg: #1c2838;
+            --icon-badge-bg: #10b981;
+            --chip-bg: #18181d;
+            --chip-border: #2c2c34;
+            --chip-text: #d4d4dc;
+            --chip-hover-bg: #222633;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #f3f3f3;
-            color: #2b2b2b;
+            background-color: var(--bg-page);
+            color: var(--text-main);
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 20px 10px;
+            padding: 12px;
         }
 
         .chat-card {
             width: 100%;
             max-width: 650px;
-            height: 680px;
-            background: #ffffff;
+            height: 620px;
+            max-height: 100%;
+            background: var(--bg-card);
             border-radius: 20px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
-            border: 1px solid #eaeaea;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-subtle);
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
 
-        /* Header */
         .chat-header {
-            padding: 16px 20px;
-            background: #ffffff;
-            border-bottom: 1px solid #f0f0f0;
+            padding: 14px 18px;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-hairline);
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
         }
 
         .header-left {
@@ -54,93 +100,98 @@
         }
 
         .ai-avatar {
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             background: linear-gradient(135deg, #007aff, #00c6ff);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
+            color: #ffffff;
+            flex-shrink: 0;
         }
 
         .header-info h2 {
-            font-size: 1.05em;
+            font-size: 1em;
             font-weight: 600;
-            color: #1a1a1a;
+            color: var(--text-heading);
             display: flex;
             align-items: center;
             gap: 6px;
         }
 
         .header-info p {
-            font-size: 0.8em;
-            color: #888;
+            font-size: 0.78em;
+            color: var(--text-muted);
         }
 
         .status-badge {
             font-size: 0.75em;
-            background: #eef7ff;
-            color: #007aff;
+            background: var(--badge-bg);
+            color: var(--accent-blue);
             padding: 4px 8px;
             border-radius: 12px;
             font-weight: 500;
+            white-space: nowrap;
         }
 
-        /* Event Banner (Fixed Context) */
         .event-banner {
-            background: #fafafa;
-            border-bottom: 1px solid #eaeaea;
-            padding: 12px 20px;
+            background: var(--bg-banner);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 10px 18px;
             display: flex;
             align-items: center;
             gap: 12px;
         }
 
         .event-badge-icon {
-            background: #10b981;
-            color: white;
+            background: var(--icon-badge-bg);
+            color: #ffffff;
             padding: 6px;
             border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 18px;
+            flex-shrink: 0;
         }
 
         .event-details {
             flex: 1;
+            min-width: 0;
         }
 
         .event-details .label {
-            font-size: 0.7em;
+            font-size: 0.68em;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            color: #999;
+            color: var(--text-muted);
             font-weight: 700;
         }
 
         .event-details .title {
             font-size: 0.9em;
             font-weight: 600;
-            color: #2c3e50;
+            color: var(--text-heading);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        /* Chat Messages Container */
         .chat-body {
             flex: 1;
-            padding: 20px;
+            padding: 16px 18px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 16px;
-            background: #fcfcfc;
+            gap: 14px;
+            background: var(--bg-body);
         }
 
         .chat-bubble-wrapper {
             display: flex;
             flex-direction: column;
-            max-width: 82%;
+            max-width: 85%;
         }
 
         .chat-bubble-wrapper.user {
@@ -154,11 +205,18 @@
         }
 
         .chat-bubble {
-            padding: 12px 16px;
+            padding: 11px 15px;
             border-radius: 16px;
-            font-size: 0.93em;
+            font-size: 0.92em;
             line-height: 1.5;
             position: relative;
+            word-break: break-word;
+        }
+
+        .chat-bubble a {
+            color: var(--accent-blue);
+            text-decoration: underline;
+            font-weight: 500;
         }
 
         .user .chat-bubble {
@@ -168,24 +226,23 @@
         }
 
         .ai .chat-bubble {
-            background: #f0f2f5;
-            color: #1c1e21;
+            background: var(--bg-ai-bubble);
+            color: var(--text-ai);
             border-bottom-left-radius: 4px;
         }
 
-        /* AI Message Action Buttons */
         .message-actions {
             display: flex;
             align-items: center;
             gap: 6px;
-            margin-top: 6px;
+            margin-top: 5px;
             padding-left: 2px;
         }
 
         .action-btn {
             background: transparent;
             border: none;
-            color: #8a8d91;
+            color: var(--text-muted);
             cursor: pointer;
             padding: 4px 6px;
             border-radius: 6px;
@@ -201,12 +258,12 @@
         }
 
         .action-btn:hover {
-            background: #e4e6eb;
-            color: #1c1e21;
+            background: var(--bg-ai-bubble);
+            color: var(--text-heading);
         }
 
         .action-btn.liked {
-            color: #007aff;
+            color: var(--accent-blue);
         }
 
         .action-btn.liked .material-symbols-outlined {
@@ -217,13 +274,12 @@
             color: #e74c3c;
         }
 
-        /* Typing Indicator */
         .typing-indicator {
             display: none;
             align-items: center;
             gap: 4px;
             padding: 12px 16px;
-            background: #f0f2f5;
+            background: var(--bg-ai-bubble);
             border-radius: 16px;
             border-bottom-left-radius: 4px;
             width: fit-content;
@@ -232,7 +288,7 @@
         .dot {
             width: 6px;
             height: 6px;
-            background: #8a8d91;
+            background: var(--text-muted);
             border-radius: 50%;
             animation: blink 1.4s infinite ease-in-out both;
         }
@@ -245,13 +301,13 @@
             40% { opacity: 1; transform: scale(1.1); }
         }
 
-        /* Quick Suggestions */
         .suggestions {
             display: flex;
             gap: 8px;
-            padding: 0 20px 10px 20px;
+            padding: 8px 18px 10px 18px;
             overflow-x: auto;
             scrollbar-width: none;
+            background: var(--bg-card);
         }
 
         .suggestions::-webkit-scrollbar {
@@ -259,9 +315,9 @@
         }
 
         .chip {
-            background: #ffffff;
-            border: 1px solid #e0e0e0;
-            color: #444;
+            background: var(--chip-bg);
+            border: 1px solid var(--chip-border);
+            color: var(--chip-text);
             padding: 6px 12px;
             border-radius: 16px;
             font-size: 0.8em;
@@ -274,16 +330,15 @@
         }
 
         .chip:hover {
-            background: #f0f7ff;
-            border-color: #007aff;
-            color: #007aff;
+            background: var(--chip-hover-bg);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
         }
 
-        /* Chat Input Area */
         .chat-input-area {
-            padding: 12px 20px 16px 20px;
-            background: #ffffff;
-            border-top: 1px solid #f0f0f0;
+            padding: 10px 18px 14px 18px;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-hairline);
             display: flex;
             align-items: center;
             gap: 10px;
@@ -293,7 +348,7 @@
             flex: 1;
             display: flex;
             align-items: center;
-            background: #f4f5f7;
+            background: var(--bg-input);
             border-radius: 24px;
             padding: 8px 16px;
             border: 1px solid transparent;
@@ -301,9 +356,8 @@
         }
 
         .input-wrapper:focus-within {
-            background: #ffffff;
-            border-color: #007aff;
-            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+            background: var(--bg-card);
+            border-color: var(--accent-blue);
         }
 
         .chat-input-area input {
@@ -312,12 +366,12 @@
             background: transparent;
             outline: none;
             font-size: 0.92em;
-            color: #2b2b2b;
+            color: var(--text-main);
         }
 
         .send-btn {
             background: #007aff;
-            color: white;
+            color: #ffffff;
             border: none;
             width: 40px;
             height: 40px;
@@ -331,7 +385,7 @@
         }
 
         .send-btn:hover {
-            background: #0066d6;
+            background: var(--accent-blue-hover);
         }
 
         .send-btn:active {
@@ -346,24 +400,22 @@
 <body>
 
     <div class="chat-card">
-        <!-- Header -->
         <div class="chat-header">
             <div class="header-left">
                 <div class="ai-avatar">
                     <span class="material-symbols-outlined">smart_toy</span>
                 </div>
                 <div class="header-info">
-                    <h2>Event AI Assistant</h2>
-                    <p>Динамический ассистент событий</p>
+                    <h2 id="aiBotName">Event AI Assistant</h2>
+                    <p id="aiBotMeta">Динамический ассистент событий</p>
                 </div>
             </div>
-            <div class="status-badge">Активен</div>
+            <div class="status-badge" id="aiStatusBadge">Активен</div>
         </div>
 
-        <!-- Fixed Event Context Banner -->
         <div class="event-banner">
             <div class="event-badge-icon">
-                <span class="material-symbols-outlined">event</span>
+                <span class="material-symbols-outlined" id="eventBannerIcon">event</span>
             </div>
             <div class="event-details">
                 <div class="label">Выбранное событие</div>
@@ -371,10 +423,7 @@
             </div>
         </div>
 
-        <!-- Messages Container -->
         <div class="chat-body" id="chatBody">
-            
-            <!-- Initial AI Greeting -->
             <div class="chat-bubble-wrapper ai">
                 <div class="chat-bubble" id="initialGreeting">
                     Привет! Я твой AI-ассистент. Загружаю информацию о событии...
@@ -389,29 +438,15 @@
                 </div>
             </div>
 
-            <!-- Typing Indicator -->
             <div class="typing-indicator" id="typingIndicator">
                 <div class="dot"></div>
                 <div class="dot"></div>
                 <div class="dot"></div>
             </div>
-
         </div>
 
-        <!-- Quick Question Chips -->
-        <div class="suggestions">
-            <div class="chip" onclick="sendQuickQuestion('Что нового приносит это событие?')">
-                <span class="material-symbols-outlined">help_outline</span> Что нового?
-            </div>
-            <div class="chip" onclick="sendQuickQuestion('Почему это событие в Бете?')">
-                <span class="material-symbols-outlined">science</span> Почему Бета?
-            </div>
-            <div class="chip" onclick="sendQuickQuestion('Какие предметы доступны?')">
-                <span class="material-symbols-outlined">schedule</span> Доступные товары
-            </div>
-        </div>
+        <div class="suggestions" id="suggestionsBar"></div>
 
-        <!-- Input Box -->
         <div class="chat-input-area">
             <div class="input-wrapper">
                 <input type="text" id="userInput" placeholder="Задайте вопрос о событии..." onkeypress="handleKeyPress(event)">
@@ -425,42 +460,87 @@
     <script>
         let currentEventData = null;
 
-        // 1. Извлекаем ID события из URL параметра (?id=...)
+        if (localStorage.getItem('site_theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+        }
+
         const urlParams = new URLSearchParams(window.location.search);
         const eventId = urlParams.get('id');
 
-        // 2. Загружаем данные из events.json при загрузке страницы
         document.addEventListener('DOMContentLoaded', () => {
             if (eventId) {
                 fetchEventDetails(eventId);
             } else {
                 document.getElementById('eventTitle').innerText = "Событие не выбрано";
-                document.getElementById('initialGreeting').innerText = "Привет! Задайте вопрос по интересующему вас событию.";
+                document.getElementById('initialGreeting').innerHTML = formatAiMessage("Привет! Задай вопрос по интересующему событию.");
+                renderSuggestions([]);
             }
         });
 
         async function fetchEventDetails(id) {
             try {
                 const response = await fetch('events.json');
-                const events = await response.json();
-                
-                // Находим нужное событие по id
+                const data = await response.json();
+                const events = Array.isArray(data) ? data : (data.events || []);
+
                 currentEventData = events.find(e => String(e.id) === String(id));
 
                 if (currentEventData) {
-                    const titleText = currentEventData.title || currentEventData.name || `Событие #${id}`;
+                    const ai = currentEventData.ai_assistant || {};
+                    const titleText = ai.context_title || currentEventData.title || currentEventData.name || `Событие #${id}`;
+
                     document.getElementById('eventTitle').innerText = titleText;
-                    document.getElementById('initialGreeting').innerHTML = 
-                        `Привет! Я твой AI-ассистент. Мы сейчас обсуждаем <strong>"${escapeHtml(titleText)}"</strong>. Задавай любые вопросы!`;
+                    if (currentEventData.badge) {
+                        document.getElementById('eventBannerIcon').innerText = currentEventData.badge;
+                    }
+                    if (ai.name) {
+                        document.getElementById('aiBotName').innerText = ai.name;
+                    }
+                    if (ai.version) {
+                        document.getElementById('aiBotMeta').innerText = `Ассистент события · ${ai.version}`;
+                    }
+                    if (ai.status) {
+                        document.getElementById('aiStatusBadge').innerText = ai.status;
+                    }
+
+                    const greeting = ai.initial_message
+                        ? ai.initial_message
+                        : `Привет! Я твой AI-ассистент. Мы обсуждаем **«${titleText}»**. Задавай любые вопросы!`;
+                    document.getElementById('initialGreeting').innerHTML = formatAiMessage(greeting);
+
+                    renderSuggestions(Array.isArray(ai.quick_questions) ? ai.quick_questions : []);
                 } else {
                     document.getElementById('eventTitle').innerText = `Событие #${id} не найдено`;
-                    document.getElementById('initialGreeting').innerText = "К сожалению, данные по этому событию не найдены в базе.";
+                    document.getElementById('initialGreeting').innerHTML = formatAiMessage("Данные по этому событию не найдены в базе.");
+                    renderSuggestions([]);
                 }
             } catch (err) {
                 console.error("Ошибка при загрузке events.json:", err);
                 document.getElementById('eventTitle').innerText = "Ошибка загрузки";
-                document.getElementById('initialGreeting').innerText = "Не удалось загрузить базу знаний событий.";
+                document.getElementById('initialGreeting').innerHTML = formatAiMessage("Не удалось загрузить базу знаний событий.");
+                renderSuggestions([]);
             }
+        }
+
+        function renderSuggestions(questions) {
+            const bar = document.getElementById('suggestionsBar');
+            bar.innerHTML = '';
+
+            if (!questions.length) {
+                const fallback = [
+                    { icon: 'event', text: 'Когда начинается и заканчивается?' },
+                    { icon: 'link', text: 'Где ссылка на событие?' }
+                ];
+                questions = fallback;
+            }
+
+            questions.forEach(q => {
+                const chip = document.createElement('div');
+                chip.className = 'chip';
+                chip.onclick = () => sendQuickQuestion(q.text);
+                chip.innerHTML = `<span class="material-symbols-outlined">${escapeHtml(q.icon || 'help_outline')}</span> ${escapeHtml(q.text)}`;
+                bar.appendChild(chip);
+            });
         }
 
         function sendMessage() {
@@ -477,7 +557,7 @@
                 showTyping(false);
                 const aiReplyText = getAiResponse(text);
                 appendAiMessage(aiReplyText);
-            }, 800);
+            }, 500);
         }
 
         function sendQuickQuestion(questionText) {
@@ -496,7 +576,7 @@
             const wrapper = document.createElement('div');
             wrapper.className = 'chat-bubble-wrapper user';
             wrapper.innerHTML = `<div class="chat-bubble">${escapeHtml(text)}</div>`;
-            
+
             const typing = document.getElementById('typingIndicator');
             chatBody.insertBefore(wrapper, typing);
             chatBody.scrollTop = chatBody.scrollHeight;
@@ -506,9 +586,9 @@
             const chatBody = document.getElementById('chatBody');
             const wrapper = document.createElement('div');
             wrapper.className = 'chat-bubble-wrapper ai';
-            
+
             wrapper.innerHTML = `
-                <div class="chat-bubble">${text}</div>
+                <div class="chat-bubble">${formatAiMessage(text)}</div>
                 <div class="message-actions">
                     <button class="action-btn" onclick="toggleLike(this)">
                         <span class="material-symbols-outlined">thumb_up</span> Нравится
@@ -524,31 +604,59 @@
             chatBody.scrollTop = chatBody.scrollHeight;
         }
 
-        // Логика поиска ответов на основе загруженного события
         function getAiResponse(userText) {
             if (!currentEventData) {
-                return "Информация о событии еще загружается или недоступна.";
+                return "Информация о событии ещё загружается или недоступна.";
             }
 
             const lower = userText.toLowerCase();
+            const ai = currentEventData.ai_assistant || {};
+            const kb = ai.knowledge_base || {};
+            const keywords = kb.keywords || currentEventData.keywords || {};
 
-            // Поиск по ключевым словам события (если они есть в events.json)
-            if (currentEventData.keywords) {
-                for (let key in currentEventData.keywords) {
-                    if (lower.includes(key.toLowerCase())) {
-                        return currentEventData.keywords[key];
-                    }
+            for (const key in keywords) {
+                if (Object.prototype.hasOwnProperty.call(keywords, key) && lower.includes(String(key).toLowerCase())) {
+                    return keywords[key];
                 }
             }
 
-            // Запасные поля ответа (description / default / details)
-            if (currentEventData.description) {
-                return currentEventData.description;
-            } else if (currentEventData.default) {
+            const actionUrl = currentEventData.links && currentEventData.links.action_url && currentEventData.links.action_url !== '#'
+                ? currentEventData.links.action_url
+                : '';
+
+            if (kb.default) {
+                return kb.default;
+            }
+            if (typeof currentEventData.default === 'string') {
                 return currentEventData.default;
             }
+            if (currentEventData.description) {
+                if (Array.isArray(currentEventData.description.full) && currentEventData.description.full.length) {
+                    return currentEventData.description.full.join(' ');
+                }
+                if (typeof currentEventData.description.short === 'string') {
+                    return currentEventData.description.short;
+                }
+                if (typeof currentEventData.description === 'string') {
+                    return currentEventData.description;
+                }
+            }
 
-            return `О событии "${currentEventData.title || currentEventData.name}" известно следующее: оно сейчас активно в системе. Вы можете уточнить детали у администратора.`;
+            const title = currentEventData.title || currentEventData.name || 'это событие';
+            return actionUrl
+                ? `По событию «${title}» подробности доступны по ссылке: ${actionUrl}`
+                : `По событию «${title}» пока нет дополнительных сведений.`;
+        }
+
+        function formatAiMessage(rawText) {
+            let safe = escapeHtml(String(rawText || ''));
+            safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+            safe = safe.replace(/(https?:\/\/[^\s<]+)/g, (url) => {
+                const cleanUrl = url.replace(/[.,!?;:]+$/, '');
+                const trailing = url.slice(cleanUrl.length);
+                return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer">${cleanUrl}</a>${trailing}`;
+            });
+            return safe.replace(/\n/g, '<br>');
         }
 
         function showTyping(show) {
@@ -562,11 +670,9 @@
 
         function toggleLike(btn) {
             btn.classList.toggle('liked');
-            if (btn.classList.contains('liked')) {
-                btn.innerHTML = `<span class="material-symbols-outlined">thumb_up</span> Понравилось`;
-            } else {
-                btn.innerHTML = `<span class="material-symbols-outlined">thumb_up</span> Нравится`;
-            }
+            btn.innerHTML = btn.classList.contains('liked')
+                ? `<span class="material-symbols-outlined">thumb_up</span> Понравилось`
+                : `<span class="material-symbols-outlined">thumb_up</span> Нравится`;
         }
 
         function toggleReport(btn) {
@@ -581,7 +687,11 @@
         }
 
         function escapeHtml(text) {
-            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            return String(text)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
         }
     </script>
 </body>
