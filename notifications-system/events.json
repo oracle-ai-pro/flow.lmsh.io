@@ -1,92 +1,29 @@
 {
   "events": [
     {
-      "id": "halloween_pack_lumi",
-      "title": "Хеллоуин Пак с Люми",
-      "badge": "auto_awesome",
+      "id": "kosmo_store_past_present_future",
+      "title": "Kosmo Level Store сейчас, прошлом и будущем",
+      "badge": "timeline",
       "is_new": true,
       "dates": {
-        "start": "2026-10-25",
-        "end_original": "2026-10-31",
-        "end": "2026-11-05",
-        "display_start": "25 Октября 2026",
-        "display_end": "Сегодня в 20:00 (Конец: 5 Ноября)",
-        "extended": true
-      },
-      "description": {
-        "short": "Эксклюзивный праздничный Хеллоуин Пак с Люми! Начало сегодня в 20:00, успейте забрать.",
-        "full": [
-          "Встречайте праздничный Хеллоуин Пак с Люми!",
-          "Старт ивента назначен на 31 октября 2026 года в 20:00. У вас еще есть время до 5 ноября!",
-          "Обратите внимание: подробные источники и детали содержимого пака пока отсутствуют у ИИ-ассистента."
-        ]
-      },
-      "image": "lv_0_20261027111257.gif",
-      "has_image": true,
-      "links": {
-        "action_url": "https://sites.google.com/view/kosmo-level-store/link/kosmo-level-unofficial-packs/kosmo-level-halloween?authuser=0",
-        "ai_privacy_url": "#ai-privacy-modal"
-      },
-      "user_interactions": {
-        "likes_count": 0,
-        "is_liked": false
-      },
-      "attachments": [],
-      "ai_assistant": {
-        "enabled": true,
-        "name": "Ask Events (new)",
-        "version": "v0.9",
-        "status": "Active",
-        "language": "ru",
-        "context_title": "Хеллоуин Пак с Люми",
-        "initial_message": "Привет! Я твой ИИ-ассистент события. Мы обсуждаем **«Хеллоуин Пак с Люми»** 🎃. Начало уже сегодня в 20:00! У меня пока нет глубоких источников про точный состав пака, но ссылка на ивент активна.",
-        "quick_questions": [
-          {
-            "id": "q1",
-            "icon": "help_outline",
-            "text": "Во сколько начинается ивент?"
-          },
-          {
-            "id": "q2",
-            "icon": "schedule",
-            "text": "До какого числа доступен пак?"
-          }
-        ],
-        "knowledge_base": {
-          "keywords": {
-            "начало": "Ивент начинается сегодня, 31 октября 2026 года, ровно в 20:00!",
-            "время": "Старт в 20:00 по текущему дню, продлится до 5 ноября.",
-            "люми": "Хеллоуин Пак с Люми — специальный ивент. Переходите по кнопке «Перейти» в карточке, чтобы открыть страницу пака.",
-            "пак": "Пак доступен по официальной ссылке ивента: https://sites.google.com/view/kosmo-level-store/link/kosmo-level-unofficial-packs/kosmo-level-halloween?authuser=0"
-          },
-          "default": "Ивент Хеллоуин Пак с Люми стартует сегодня в 20:00 и продлится до 5 ноября. Вы можете перейти к нему по кнопке ниже или по ссылке: https://sites.google.com/view/kosmo-level-store/link/kosmo-level-unofficial-packs/kosmo-level-halloween?authuser=0"
-        }
-      }
-    },
-    {
-      "id": "kosmo_level_ui2",
-      "title": "Релиз Kosmo Level UI2",
-      "badge": "rocket_launch",
-      "is_new": false,
-      "dates": {
-        "start": "2026-09-23",
+        "start": "2026-12-21",
         "end_original": null,
         "end": null,
-        "display_start": "В разработке",
-        "display_end": "Всё ещё неизвестно",
+        "display_start": "21 Декабря 2026",
+        "display_end": "Анонс 21.12.2026",
         "extended": false
       },
       "description": {
-        "short": "Разработка Kosmo Level UI2 всё ещё продолжается. Точной даты релиза по-прежнему нет.",
+        "short": "Специальный обзор развития Kosmo Level Store: путь магазина, текущее состояние и планы дальше. Старт 21.12.2026.",
         "full": [
-          "Прошло уже много времени, но точная дата выхода Kosmo Level UI2 всё ещё неизвестна.",
-          "Вы можете ознакомиться со страницей разработки по ссылке ниже и включить уведомления, чтобы не пропустить релиз!"
+          "Большой разбор того, как развивался Kosmo Level Store, что происходит сейчас и какие планы ждут проект в будущем.",
+          "Событие запланировано на 21 декабря 2026 года. Включите уведомления на карточке, чтобы получить напоминание при наступлении даты!"
         ]
       },
       "image": null,
       "has_image": false,
       "links": {
-        "action_url": "https://sites.google.com/view/kosmo-level-store/link/kosmo-level-packs/kosmo-level-ui2?authuser=0",
+        "action_url": "https://sites.google.com/view/kosmo-level-store/",
         "ai_privacy_url": "#ai-privacy-modal"
       },
       "user_interactions": {
@@ -100,27 +37,153 @@
         "version": "v0.9",
         "status": "Active",
         "language": "ru",
-        "context_title": "Релиз Kosmo Level UI2",
-        "initial_message": "Привет! Мы всё ещё ждем **«Релиз Kosmo Level UI2»**. Точная дата неизвестна, но страница проекта уже доступна.",
+        "context_title": "Kosmo Level Store сейчас, прошлом и будущем",
+        "initial_message": "Привет! Мы ждём событие **«Kosmo Level Store сейчас, прошлом и будущем»** (старт **21.12.2026**). Включи колокольчик на карточке, чтобы не пропустить напоминание!",
         "quick_questions": [
           {
             "id": "q1",
             "icon": "event",
-            "text": "Есть ли новости по дате?"
+            "text": "Когда начинается событие?"
           },
           {
             "id": "q2",
             "icon": "notifications_active",
-            "text": "Как узнать о релизе первым?"
+            "text": "Как придёт напоминание 21 декабря?"
           }
         ],
         "knowledge_base": {
           "keywords": {
-            "когда": "Даже спустя долгое время точная дата релиза UI2 всё ещё неизвестна! Но страница проекта уже открыта по ссылке: https://sites.google.com/view/kosmo-level-store/link/kosmo-level-packs/kosmo-level-ui2?authuser=0",
-            "дата": "Дата релиза по-прежнему не объявлена. Включите колокольчик для получения пуша.",
-            "ссылка": "Вы можете посетить страницу проекта Kosmo Level UI2 через кнопку перехода в модальном окне или прямо тут: https://sites.google.com/view/kosmo-level-store/link/kosmo-level-packs/kosmo-level-ui2?authuser=0"
+            "21": "Событие запланировано на 21 декабря 2026 года. Когда наступит эта дата и уведомления на карточке включены, ты получишь напоминание.",
+            "когда": "Старт намечен на 21.12.2026.",
+            "уведомлен": "Нажми на колокольчик на карточке события — при наступлении 21.12.2026 сработает напоминание.",
+            "будущ": "В событии разберём историю Kosmo Level Store, текущие дела и планы на будущее."
           },
-          "default": "Сроки релиза Kosmo Level UI2 всё ещё не определены. Воспользуйтесь кнопкой перехода или ссылкой (https://sites.google.com/view/kosmo-level-store/link/kosmo-level-packs/kosmo-level-ui2?authuser=0), чтобы открыть страницу проекта!"
+          "default": "Событие «Kosmo Level Store сейчас, прошлом и будущем» запланировано на 21.12.2026. Включи уведомления на карточке, чтобы получить пуш в день старта!"
+        }
+      }
+    },
+    {
+      "id": "kosmo_store_1_year",
+      "title": "07.12.2026 сайту Kosmo Level Store будет ровно 1 Год",
+      "badge": "celebration",
+      "is_new": true,
+      "dates": {
+        "start": "2026-12-07",
+        "end_original": null,
+        "end": "2027-01-07",
+        "display_start": "7 Декабря 2026",
+        "display_end": "7 Января 2027",
+        "extended": false
+      },
+      "description": {
+        "short": "Сайту исполнился 1 год — первый наш проект, который реально живёт год и работает! Новогодняя акция до 07.01.2027.",
+        "full": [
+          "На самом деле, мы рады тому, что уже сайту год, ведь это первый сайт у нас, который реально уже год живет и до сих пор работает.",
+          "07.12.2026 мы сделаем новогоднюю акцию в честь этого!",
+          "Ждите эту дату и мы ее вместе отпразднуем! Событие активно до 07.01.2027."
+        ]
+      },
+      "image": null,
+      "has_image": false,
+      "links": {
+        "action_url": "https://sites.google.com/view/kosmo-level-store/",
+        "ai_privacy_url": "#ai-privacy-modal"
+      },
+      "user_interactions": {
+        "likes_count": 0,
+        "is_liked": false
+      },
+      "attachments": [],
+      "ai_assistant": {
+        "enabled": true,
+        "name": "Ask Events (new)",
+        "version": "v0.9",
+        "status": "Active",
+        "language": "ru",
+        "context_title": "1 Год сайту Kosmo Level Store",
+        "initial_message": "Привет! Празднуем юбилей — **1 год Kosmo Level Store** и новогоднюю акцию до **07.01.2027**! Задай вопрос об акции или событии.",
+        "quick_questions": [
+          {
+            "id": "q1",
+            "icon": "card_giftcard",
+            "text": "Что за акция в честь года сайта?"
+          },
+          {
+            "id": "q2",
+            "icon": "schedule",
+            "text": "До какого числа длится событие?"
+          }
+        ],
+        "knowledge_base": {
+          "keywords": {
+            "год": "Kosmo Level Store исполнился 1 год — это первый наш сайт, который реально уже год живёт и продолжает работать.",
+            "акци": "В честь годовщины запущена новогодняя акция. Событие продлится до 07.01.2027.",
+            "07.01": "Завершение события и акции — 07.01.2027.",
+            "нов": "В честь первого года сайта проходит новогодняя акция до 7 января 2027 года."
+          },
+          "default": "Сайту Kosmo Level Store уже год, и в честь этого проходит новогодняя акция до 07.01.2027!"
+        }
+      }
+    },
+    {
+      "id": "farewell_kosmo_level_3_2",
+      "title": "16.12.2026: Прощание Kosmo Level 3.2, ты была хорошей версией...",
+      "badge": "history_edu",
+      "is_new": true,
+      "dates": {
+        "start": "2026-12-16",
+        "end_original": null,
+        "end": "2026-12-30",
+        "display_start": "16 Декабря 2026",
+        "display_end": "30 Декабря 2026",
+        "extended": false
+      },
+      "description": {
+        "short": "Kosmo Level 3.2 перестаёт поддерживаться Kosmo Level Latest, но из-за новых ограничений паки всё ещё можно скачать.",
+        "full": [
+          "ДА, время так быстро летит что легендарная версия Kosmo Level 3.2 перестает поддерживатся Kosmo Level Latest, но не переживайте так сильно, иза новых ограничений теперь паки все ещё можно скачать даже если они не поддерживаются",
+          "Эх, а жаль... Событие продлится до 30.12.2026."
+        ]
+      },
+      "image": null,
+      "has_image": false,
+      "links": {
+        "action_url": "https://sites.google.com/view/kosmo-level-store/",
+        "ai_privacy_url": "#ai-privacy-modal"
+      },
+      "user_interactions": {
+        "likes_count": 0,
+        "is_liked": false
+      },
+      "attachments": [],
+      "ai_assistant": {
+        "enabled": true,
+        "name": "Ask Events (new)",
+        "version": "v0.9",
+        "status": "Active",
+        "language": "ru",
+        "context_title": "Прощание Kosmo Level 3.2",
+        "initial_message": "Привет! Обсуждаем **«Прощание Kosmo Level 3.2»** (активно до **30.12.2026**). Поддержка в Kosmo Level Latest прекращается, но паки по-прежнему доступны для скачивания.",
+        "quick_questions": [
+          {
+            "id": "q1",
+            "icon": "download",
+            "text": "Можно ли ещё скачать паки для 3.2?"
+          },
+          {
+            "id": "q2",
+            "icon": "event_busy",
+            "text": "Что меняется с поддержкой?"
+          }
+        ],
+        "knowledge_base": {
+          "keywords": {
+            "скач": "Да, из-за новых ограничений паки всё ещё можно скачать, даже если версия 3.2 больше не поддерживается Kosmo Level Latest.",
+            "пак": "Паки по-прежнему доступны для скачивания, несмотря на прекращение поддержки в Kosmo Level Latest.",
+            "поддерж": "С 16.12.2026 легендарная версия Kosmo Level 3.2 перестаёт поддерживаться Kosmo Level Latest.",
+            "30.12": "Завершение события — 30.12.2026."
+          },
+          "default": "Kosmo Level 3.2 перестаёт поддерживаться Kosmo Level Latest, но паки всё ещё можно скачать. Событие идёт до 30.12.2026."
         }
       }
     }
